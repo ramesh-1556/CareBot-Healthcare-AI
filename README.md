@@ -102,43 +102,45 @@ The system accepts doctor consultation transcripts as text, extracts important m
 
 ## ✅ Acceptance Criteria
 
-- [ ] Extract diagnosis, medications and follow-up from 30 test notes.
-- [ ] Generate structured JSON output.
-- [ ] Generate summary paragraphs.
-- [ ] Ensure no real patient data is used.
-- [ ] Submit the completed project through GitHub.
+12-week internship. Target weeks are proposed; the client has not set them.
+
+| Criterion | Week | Evidence | Flag (do I know how to meet it?) |
+|---|---|---|---|
+| Extracts diagnosis/meds/follow-up from 30 test notes | 9–11 | Testing report with precision, recall and F1 for all 30 notes | ⚠️ Not yet: no test notes provided, no pass score, custom NER still to learn |
+| Structured JSON output | 7 | JSON schema, output files and validation log | ⚠️ Partly: required schema not specified |
+| Summary paragraph generated | 8–9 | Input notes and summaries, checked for missing or invented facts | ⚠️ Not yet: LLM not chosen, no quality standard |
+| No real patient data used | 1–12 | README data statement and synthetic data source notes | ⚠️ Partly: source of the provided CSV unconfirmed |
+| GitHub submitted | 12 | Repository link, README and source code | No flag |
+
+### Questions for my mentor
+1. Will you provide 30 test notes with answers, or should I write synthetic ones?
+2. Is there a required JSON schema?
+3. What score counts as a pass?
+4. Is the provided CSV synthetic?
 
 ## 📂 Project Structure
 
 ```text
-CareBot-Healthcare-AI/
-│
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── test/
-│
-├── notebooks/
-│   └── exploration.ipynb
-│
-├── src/
-│   ├── preprocessing.py
-│   ├── ner_extraction.py
-│   ├── json_generator.py
-│   └── summarizer.py
-│
-├── outputs/
-│   ├── extracted_data/
-│   └── summaries/
-│
-├── tests/
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── data/raw/      provided data pack
+├── data/test/     synthetic test notes
+├── docs/          brief, inventory, architecture, metrics
+├── research/      Week 1 review
+├── src/           pipeline code
+├── tests/         automated tests
+└── requirements.txt
 ```
 
-*This is the proposed structure. Files and folders will be added as development progresses.*
+## ▶️ Run
+
+Requires Python 3.11.
+
+```bash
+pip install -r requirements.txt
+python -m src.pipeline
+python -m pytest
+```
+
+Current state: rule-based baseline with one sample note. Custom NER, the LLM summary and 30 test notes are still to come.
 
 ## 📊 Expected Final Output
 
